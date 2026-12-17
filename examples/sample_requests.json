@@ -1,0 +1,10 @@
+[
+  {"backend": "template", "section": "QA", "topic": "trains", "difficulty": "hard", "n": 2},
+  {"backend": "template", "section": "QA", "topic": "committee", "difficulty": "medium", "n": 1},
+  {"backend": "template", "section": "DILR", "topic": "arrangement", "difficulty": "hard", "n": 1},
+  {"backend": "template", "section": "DILR", "topic": "di", "difficulty": "medium", "n": 1},
+  {"backend": "template", "section": "VARC", "topic": "jumble", "difficulty": "hard", "n": 1},
+  {"backend": "template", "section": "VARC", "topic": "odd", "difficulty": "easy", "n": 1},
+  {"backend": "claude", "section": "QA", "topic": "Time & Work", "difficulty": "hard", "n": 3},
+  {"backend": "claude", "section": "VARC", "topic": "Reading Comprehension", "difficulty": "medium", "passage_file": "examples/passage.txt", "n": 2}
+]

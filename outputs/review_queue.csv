@@ -1,0 +1,7 @@
+id,section,topic,difficulty,verdict,predicted_difficulty,flags,reviewer_decision,reviewer_notes
+QA-02,QA,Time & Work,hard,review,hard,duplicate: near_duplicate of REF-QA-03 (similarity 0.79),,
+QA-05,QA,Simple & Compound Interest,hard,review,hard,duplicate: near_duplicate of REF-QA-07 (similarity 0.80) | duplicate: near_duplicate of REF-QA-06 (similarity 0.73),,
+QA-08,QA,"Time, Speed & Distance",easy,review,easy,duplicate: near_duplicate of REF-QA-10 (similarity 0.77),,
+QA-11,QA,Number System,medium,review,hard,duplicate: isomorphic_clone of REF-QA-13 (similarity 1.00),,
+QA-12,QA,Algebra,easy,review,easy,duplicate: near_duplicate of REF-QA-14 (similarity 0.76) | duplicate: isomorphic_clone of REF-QA-22 (similarity 0.97),,
+VARC-RC-02,VARC,Reading Comprehension,hard,review,easy,"difficulty_label: labelled hard, classifier predicts easy",,

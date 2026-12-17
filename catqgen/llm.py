@@ -1,0 +1,132 @@
+"""Thin LLM client layer so generation / judging can run on Claude, OpenAI or a replay cache.
+
+The pipeline only needs `complete(system, prompt) -> str`.  Every response is
+appended to a JSONL cache keyed by a hash of (model, system, prompt), which
+makes runs reproducible and lets tests replay real outputs offline.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+from typing import Protocol
+
+from .paths import ROOT
+
+
+class LLMClient(Protocol):
+    model: str
+
+    def complete(self, system: str, prompt: str, max_tokens: int = 4000) -> str: ...
+
+
+def _key(model: str, system: str, prompt: str) -> str:
+    return hashlib.sha256(f"{model}\n{system}\n{prompt}".encode()).hexdigest()[:24]
+
+
+class CachedClient:
+    """Wraps any client with a JSONL response cache (also the replay source for tests)."""
+
+    def __init__(self, inner: "LLMClient | None", cache_path: Path = ROOT / "outputs" / "llm_cache.jsonl", model: str | None = None):
+        self.inner = inner
+        self.model = inner.model if inner else (model or "replay")
+        self.path = Path(cache_path)
+        self.cache: dict[str, str] = {}
+        if self.path.exists():
+            for line in self.path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    rec = json.loads(line)
+                    self.cache[rec["key"]] = rec["response"]
+
+    def complete(self, system: str, prompt: str, max_tokens: int = 4000) -> str:
+        k = _key(self.model, system, prompt)
+        if k in self.cache:
+            return self.cache[k]
+        if self.inner is None:
+            raise KeyError("No cached response and no live LLM client configured")
+        out = self.inner.complete(system, prompt, max_tokens)
+        self.cache[k] = out
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.path, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"key": k, "model": self.model, "response": out}) + "\n")
+        return out
+
+
+class AnthropicClient:
+    """Claude via the official Anthropic SDK.
+
+    Credentials: `ant auth login` (or set ANTHROPIC_API_KEY).  Model defaults to
+    Claude Opus 5.5; override with CATQGEN_MODEL.  Thinking is adaptive on this
+    model and effort is set explicitly.  Server-side refusal fallbacks are
+    enabled so a rare policy decline is retried on the fallback model.
+    """
+
+    def __init__(self, model: str | None = None, effort: str = "high"):
+        import anthropic
+
+        self.client = anthropic.Anthropic()
+        self.model = model or os.environ.get("CATQGEN_MODEL", "claude-opus-5-5")
+        self.effort = effort
+
+    def complete(self, system: str, prompt: str, max_tokens: int = 16000) -> str:
+        with self.client.beta.messages.stream(
+            model=self.model,
+            max_tokens=max_tokens,
+            system=system,
+            output_config={"effort": self.effort},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+            messages=[{"role": "user", "content": prompt}],
+        ) as stream:
+            msg = stream.get_final_message()
+        if msg.stop_reason == "refusal":
+            raise RuntimeError("The model declined this request")
+        return "".join(b.text for b in msg.content if b.type == "text")
+
+
+class OpenAIClient:
+    """Optional alternative backend (pip install openai; set OPENAI_API_KEY)."""
+
+    def __init__(self, model: str | None = None):
+        from openai import OpenAI
+
+        self.client = OpenAI()
+        self.model = model or os.environ.get("CATQGEN_OPENAI_MODEL", "gpt-4o")
+
+    def complete(self, system: str, prompt: str, max_tokens: int = 4000) -> str:
+        r = self.client.chat.completions.create(
+            model=self.model, max_tokens=max_tokens,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+        )
+        return r.choices[0].message.content or ""
+
+
+def make_client(backend: str) -> CachedClient:
+    if backend == "claude":
+        return CachedClient(AnthropicClient())
+    if backend == "openai":
+        return CachedClient(OpenAIClient())
+    if backend == "replay":
+        return CachedClient(None)
+    raise ValueError(f"unknown backend {backend}")
+
+
+def extract_json(text: str):
+    """Parse the first JSON object/array in a model response (tolerates ```json fences)."""
+    t = text.strip()
+    if "```" in t:
+        parts = t.split("```")
+        for p in parts:
+            p = p.strip()
+            if p.startswith("json"):
+                p = p[4:]
+            if p.strip().startswith(("{", "[")):
+                t = p
+                break
+    start = min([i for i in (t.find("{"), t.find("[")) if i >= 0], default=-1)
+    if start < 0:
+        raise ValueError("no JSON found in model output")
+    dec = json.JSONDecoder()
+    obj, _ = dec.raw_decode(t[start:])
+    return obj

@@ -1,0 +1,360 @@
+{
+  "dataset": {
+    "n_items": 39,
+    "by_section": {
+      "QA": 20,
+      "DILR": 9,
+      "VARC": 10
+    },
+    "by_difficulty": {
+      "easy": 11,
+      "hard": 14,
+      "medium": 14
+    },
+    "verdicts": {
+      "accept": 33,
+      "review": 6
+    },
+    "verdicts_by_section": {
+      "QA": {
+        "accept": 15,
+        "review": 5
+      },
+      "DILR": {
+        "accept": 9
+      },
+      "VARC": {
+        "accept": 9,
+        "review": 1
+      }
+    },
+    "non_info_failed_checks": {
+      "duplicate": 7,
+      "difficulty_label": 1
+    },
+    "answer_key_verified": {
+      "QA": {
+        "verified": 20,
+        "total": 20,
+        "rate": 1.0
+      },
+      "DILR": {
+        "verified": 9,
+        "total": 9,
+        "rate": 1.0
+      },
+      "VARC": {
+        "verified": 10,
+        "total": 10,
+        "rate": 1.0
+      }
+    },
+    "verification_methods": {
+      "independent solver (simulation / brute force / sympy)": 18,
+      "brute-force constraint solver": 6,
+      "recomputed from data table": 3,
+      "provenance (source order)": 3,
+      "provenance + topic attribution": 3,
+      "evidence support (retrieval)": 4,
+      "executed solution_code (program-of-thought)": 2
+    },
+    "explanation_rubric": {
+      "QA": {
+        "E1_answer_consistent": 1.0,
+        "E2_stepwise": 1.0,
+        "E3_arithmetic_ok": 1.0,
+        "E4_concept_grounded": 1.0,
+        "E5_pedagogy": 0.75
+      },
+      "DILR": {
+        "E1_answer_consistent": 1.0,
+        "E2_stepwise": 1.0,
+        "E3_arithmetic_ok": 1.0,
+        "E4_concept_grounded": 1.0,
+        "E5_pedagogy": 0.333
+      },
+      "VARC": {
+        "E1_answer_consistent": 1.0,
+        "E2_stepwise": 1.0,
+        "E3_arithmetic_ok": 1.0,
+        "E4_concept_grounded": 1.0,
+        "E5_pedagogy": 0.7
+      },
+      "ALL": {
+        "E1_answer_consistent": 1.0,
+        "E2_stepwise": 1.0,
+        "E3_arithmetic_ok": 1.0,
+        "E4_concept_grounded": 1.0,
+        "E5_pedagogy": 0.641
+      }
+    }
+  },
+  "difficulty": {
+    "dataset_accuracy": 0.795,
+    "dataset_accuracy_by_section": {
+      "QA": 0.85,
+      "DILR": 1.0,
+      "VARC": 0.5
+    },
+    "dataset_off_by_two_rate": 0.026,
+    "confusion_matrix": {
+      "labels": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "rows_true_cols_pred": [
+        [
+          10,
+          1,
+          0
+        ],
+        [
+          1,
+          8,
+          5
+        ],
+        [
+          1,
+          0,
+          13
+        ]
+      ]
+    },
+    "leave_one_template_out_accuracy": 0.462,
+    "loto_n": 171,
+    "reference_bank_loo_accuracy": 0.259,
+    "reference_n": 27,
+    "chance_accuracy": 0.333,
+    "feature_importance": {
+      "log_words": 0.231,
+      "steps": 0.123,
+      "n_numbers": 0.111,
+      "qa_steps": 0.081,
+      "max_digits": 0.06,
+      "n_concepts": 0.06,
+      "qa_max_digits": 0.053,
+      "qa_concepts": 0.041
+    }
+  },
+  "retrieval": {
+    "n_queries": 66,
+    "concept_recall@1": 0.97,
+    "concept_recall@3": 1.0,
+    "concept_MRR": 0.985,
+    "concept_recall@1_without_section_filter": 0.909,
+    "exemplar_topic_precision@1": 0.821,
+    "exemplar_topic_precision@2": 0.551,
+    "items_whose_topic_exists_in_bank": 0.846
+  },
+  "duplicates": {
+    "n_duplicate_pairs": 20,
+    "n_clone_pairs": 10,
+    "n_negative_pairs": 235,
+    "duplicate_similarity": {
+      "min": 0.601,
+      "mean": 0.863
+    },
+    "negative_similarity": {
+      "max": 0.693,
+      "mean": 0.058,
+      "max_same_topic": 0.693
+    },
+    "threshold_sweep_review_level": [
+      {
+        "threshold": 0.5,
+        "precision": 0.909,
+        "recall": 1.0,
+        "f1": 0.952
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.952,
+        "recall": 1.0,
+        "f1": 0.976
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.944,
+        "recall": 0.85,
+        "f1": 0.895
+      },
+      {
+        "threshold": 0.7,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.889
+      },
+      {
+        "threshold": 0.72,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.889
+      },
+      {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.857
+      },
+      {
+        "threshold": 0.8,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      {
+        "threshold": 0.85,
+        "precision": 1.0,
+        "recall": 0.55,
+        "f1": 0.71
+      },
+      {
+        "threshold": 0.88,
+        "precision": 1.0,
+        "recall": 0.55,
+        "f1": 0.71
+      },
+      {
+        "threshold": 0.9,
+        "precision": 1.0,
+        "recall": 0.55,
+        "f1": 0.71
+      },
+      {
+        "threshold": 0.95,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.667
+      }
+    ],
+    "thresholds_in_use": {
+      "duplicate_reject": 0.88,
+      "near_duplicate_review": 0.72,
+      "masked_clone_review": 0.93
+    },
+    "recall_at_reject_threshold": 0.55,
+    "recall_at_review_threshold": 0.8,
+    "clone_recall_masked": 1.0,
+    "negatives_flagged_at_review_threshold": 0.0,
+    "negatives_flagged_as_masked_clone": 0.004,
+    "negatives_flagged_by_numeric_signature": 0.0
+  },
+  "fault_injection": {
+    "clean_items_flagged_rate": 0.154,
+    "clean_items_rejected_rate": 0.0,
+    "faults": {
+      "wrong_key": {
+        "injected": 39,
+        "detected": 39,
+        "missed": [],
+        "detection_rate": 1.0
+      },
+      "consistent_wrong_key": {
+        "injected": 39,
+        "detected": 39,
+        "missed": [],
+        "detection_rate": 1.0
+      },
+      "duplicate_correct_option": {
+        "injected": 30,
+        "detected": 30,
+        "missed": [],
+        "detection_rate": 1.0
+      },
+      "arithmetic_slip_in_explanation": {
+        "injected": 19,
+        "detected": 19,
+        "missed": [],
+        "detection_rate": 1.0
+      },
+      "explanation_contradicts_key": {
+        "injected": 30,
+        "detected": 30,
+        "missed": [],
+        "detection_rate": 1.0
+      },
+      "mislabelled_difficulty": {
+        "injected": 25,
+        "detected": 24,
+        "missed": [
+          "VARC-RC-02~mislabel"
+        ],
+        "detection_rate": 0.96
+      },
+      "dilr_clue_removed": {
+        "injected": 6,
+        "detected": 6,
+        "missed": [],
+        "detection_rate": 1.0
+      },
+      "dilr_contradictory_clue": {
+        "injected": 6,
+        "detected": 6,
+        "missed": [],
+        "detection_rate": 1.0
+      },
+      "fabricated_rc_evidence": {
+        "injected": 4,
+        "detected": 4,
+        "missed": [],
+        "detection_rate": 1.0
+      },
+      "unverifiable_llm_item": {
+        "injected": 2,
+        "detected": 2,
+        "missed": [],
+        "detection_rate": 1.0
+      },
+      "verbatim_duplicate": {
+        "injected": 10,
+        "detected": 10,
+        "missed": [],
+        "detection_rate": 1.0
+      },
+      "paraphrased_duplicate": {
+        "injected": 10,
+        "detected": 10,
+        "missed": [],
+        "detection_rate": 1.0
+      },
+      "number_swapped_clone": {
+        "injected": 10,
+        "detected": 10,
+        "missed": [],
+        "detection_rate": 1.0
+      }
+    },
+    "overall_detection_rate": 0.996,
+    "n_injected": 230
+  },
+  "expert_review": {
+    "n_reviewed": 39,
+    "key_correct_rate": 1.0,
+    "unambiguous_rate": 1.0,
+    "explanation_score_mean_1to5": 4.21,
+    "difficulty_agree_rate": 0.949,
+    "publishable_rate": 0.974,
+    "validator_vs_expert_accept_agreement": 0.821,
+    "issues": {
+      "QA-02": "Variant of REF-QA-03 with new numbers.",
+      "QA-04": "Options shown as improper fractions (20/3%); CAT style would print 6.67% or 6 2/3%. Needs a formatting edit.",
+      "QA-05": "Variant of REF-QA-07 with new numbers.",
+      "QA-08": "Variant of REF-QA-10 with new numbers.",
+      "QA-10": "Square-divisor counting is a standard trick; closer to medium than hard.",
+      "QA-11": "Isomorphic variant of REF-QA-13 (same wording, new numbers). Fine for a practice set, not for a mock.",
+      "QA-12": "Isomorphic variant of reference items REF-QA-14/22. Fine for practice.",
+      "QA-17": "Explanation jumps from the quadratic to n = 14; should show the factorisation (n - 14)(6n + 86) = 0.",
+      "DILR-01a": "Explanation is an elimination trace (correct, but mechanical); a human-style deduction order would teach better.",
+      "DILR-01b": "Explanation is an elimination trace (correct, but mechanical); a human-style deduction order would teach better.",
+      "DILR-02a": "Explanation is an elimination trace (correct, but mechanical); a human-style deduction order would teach better.",
+      "DILR-02b": "Explanation is an elimination trace (correct, but mechanical); a human-style deduction order would teach better.",
+      "DILR-03a": "Explanation is an elimination trace (correct, but mechanical); a human-style deduction order would teach better.",
+      "DILR-03b": "Explanation is an elimination trace (correct, but mechanical); a human-style deduction order would teach better.",
+      "VARC-01": "Link reasons are generic ('states the next step'); a teacher would name the pronoun chain explicitly.",
+      "VARC-06": "Near-miss intruder (insurance actuaries) is defensible but close to the theme of risk; worth a second reviewer.",
+      "VARC-RC-02": "Inference is direct once the defenders' sentence is found; medium rather than hard.",
+      "QA-LLM-01": "Well-known 'dog between cyclists' puzzle; correct but not novel."
+    }
+  }
+}

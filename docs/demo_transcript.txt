@@ -1,0 +1,15 @@
+== 1. Generate and validate one item per section ==
+[ACCEPT] DEMO-QA  QA/Time, Speed & Distance  target=hard predicted=hard
+[ACCEPT] DILR-77a  DILR/Scheduling & Matching  target=hard predicted=hard
+[ACCEPT] DEMO-VARC  VARC/Para-jumble  target=medium predicted=hard
+
+== 2. Inject faults and re-validate ==
+[REJECT] DEMO-QA~wrong_key  QA/Time, Speed & Distance  target=hard predicted=hard
+           - ERROR answer_key: key is B ('640 m') but the solution 400 is option A
+           - ERROR explanation_matches_key: explanation concludes '400 m (option A)' but key is B ('640 m')
+[REJECT] DEMO-DILR~clue_removed  DILR/Scheduling & Matching  target=hard predicted=hard
+           - WARNING dilr_unique_solution: 6 arrangements satisfy the clues
+           - ERROR dilr_determined: the question's answer differs across valid arrangements: ['Blue', 'Red', 'White']
+[REVIEW] DEMO-DUP  QA/Time & Work  target=easy predicted=easy
+           - WARNING answer_key: no verification payload: route to human review
+           - WARNING duplicate: numeric_signature_match of REF-QA-01 (similarity 1.00)

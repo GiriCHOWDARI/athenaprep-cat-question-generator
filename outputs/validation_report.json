@@ -1,0 +1,3720 @@
+[
+ {
+  "question_id": "QA-01",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "6",
+     "matching_options": [
+      "A"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-TW-01",
+      "QA-TW-02",
+      "QA-TSD-01"
+     ],
+     "scores": [
+      0.415,
+      0.296,
+      0.107
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "easy",
+     "proba": [
+      0.429,
+      0.291,
+      0.279
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "easy",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-02",
+  "verdict": "review",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "48/7",
+     "matching_options": [
+      "D"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-TW-03",
+      "QA-TW-01",
+      "QA-TW-02"
+     ],
+     "scores": [
+      0.289,
+      0.208,
+      0.146
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": false,
+    "severity": "warning",
+    "detail": "near_duplicate of REF-QA-03 (similarity 0.79)",
+    "evidence": {
+     "other": "REF-QA-03",
+     "kind": "near_duplicate",
+     "score": 0.793
+    }
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.126,
+      0.174,
+      0.7
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-03",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "1200",
+     "matching_options": [
+      "D"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-PL-01",
+      "QA-PL-02",
+      "QA-PROG-01"
+     ],
+     "scores": [
+      0.502,
+      0.151,
+      0.105
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": false,
+    "severity": "info",
+    "detail": "labelled medium, classifier predicts hard",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.073,
+      0.413,
+      0.514
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-04",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "20/3",
+     "matching_options": [
+      "D"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-PL-01",
+      "QA-PL-02",
+      "QA-RAT-01"
+     ],
+     "scores": [
+      0.316,
+      0.205,
+      0.153
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.068,
+      0.226,
+      0.707
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-05",
+  "verdict": "review",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "2835/2",
+     "matching_options": [
+      "A"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-SI-02",
+      "QA-SI-01",
+      "QA-ALG-01"
+     ],
+     "scores": [
+      0.618,
+      0.39,
+      0.114
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": false,
+    "severity": "warning",
+    "detail": "near_duplicate of REF-QA-07 (similarity 0.80)",
+    "evidence": {
+     "other": "REF-QA-07",
+     "kind": "near_duplicate",
+     "score": 0.802
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": false,
+    "severity": "warning",
+    "detail": "near_duplicate of REF-QA-06 (similarity 0.73)",
+    "evidence": {
+     "other": "REF-QA-06",
+     "kind": "near_duplicate",
+     "score": 0.733
+    }
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.098,
+      0.354,
+      0.549
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-06",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "60",
+     "matching_options": [
+      "D"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-TSD-01",
+      "QA-TSD-03",
+      "QA-TSD-02"
+     ],
+     "scores": [
+      0.377,
+      0.147,
+      0.104
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "medium",
+     "proba": [
+      0.359,
+      0.452,
+      0.189
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "medium",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-07",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "300",
+     "matching_options": [
+      "A"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-TSD-01",
+      "QA-TSD-03",
+      "QA-TSD-02"
+     ],
+     "scores": [
+      0.258,
+      0.195,
+      0.164
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.332,
+      0.218,
+      0.449
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-08",
+  "verdict": "review",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "60",
+     "matching_options": [
+      "B"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-TSD-03",
+      "QA-TSD-01",
+      "QA-AVG-01"
+     ],
+     "scores": [
+      0.561,
+      0.17,
+      0.163
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": false,
+    "severity": "warning",
+    "detail": "near_duplicate of REF-QA-10 (similarity 0.77)",
+    "evidence": {
+     "other": "REF-QA-10",
+     "kind": "near_duplicate",
+     "score": 0.771
+    }
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "easy",
+     "proba": [
+      0.69,
+      0.286,
+      0.023
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "easy",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-09",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "128/5",
+     "matching_options": [
+      "A"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-MIX-01",
+      "QA-AVG-01",
+      "QA-PROG-01"
+     ],
+     "scores": [
+      0.53,
+      0.17,
+      0.111
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "medium",
+     "proba": [
+      0.437,
+      0.533,
+      0.03
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "medium",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-10",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "12"
+    }
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-NS-01",
+      "QA-PL-01",
+      "QA-ALG-01"
+     ],
+     "scores": [
+      0.244,
+      0.095,
+      0.083
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.115,
+      0.389,
+      0.496
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "QA-11",
+  "verdict": "review",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "10",
+     "matching_options": [
+      "C"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-NS-02",
+      "QA-TW-02",
+      "QA-NS-01"
+     ],
+     "scores": [
+      0.444,
+      0.17,
+      0.13
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": false,
+    "severity": "warning",
+    "detail": "isomorphic_clone of REF-QA-13 (similarity 1.00)",
+    "evidence": {
+     "other": "REF-QA-13",
+     "kind": "isomorphic_clone",
+     "score": 1.0
+    }
+   },
+   {
+    "name": "difficulty_label",
+    "passed": false,
+    "severity": "info",
+    "detail": "labelled medium, classifier predicts hard",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.336,
+      0.314,
+      0.349
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-12",
+  "verdict": "review",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "34",
+     "matching_options": [
+      "D"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-ALG-01",
+      "QA-AVG-01",
+      "QA-PROG-01"
+     ],
+     "scores": [
+      0.598,
+      0.09,
+      0.081
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": false,
+    "severity": "warning",
+    "detail": "near_duplicate of REF-QA-14 (similarity 0.76)",
+    "evidence": {
+     "other": "REF-QA-14",
+     "kind": "near_duplicate",
+     "score": 0.761
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": false,
+    "severity": "warning",
+    "detail": "isomorphic_clone of REF-QA-22 (similarity 0.97)",
+    "evidence": {
+     "other": "REF-QA-22",
+     "kind": "isomorphic_clone",
+     "score": 0.97
+    }
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "easy",
+     "proba": [
+      0.588,
+      0.244,
+      0.168
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "easy",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-13",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "120/17",
+     "matching_options": [
+      "B"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-GEO-01",
+      "QA-GEO-02",
+      "QA-MIX-02"
+     ],
+     "scores": [
+      0.381,
+      0.219,
+      0.169
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.055,
+      0.15,
+      0.795
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-14",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "144",
+     "matching_options": [
+      "D"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-PC-01",
+      "QA-TW-01",
+      "QA-ALG-02"
+     ],
+     "scores": [
+      0.195,
+      0.14,
+      0.098
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "medium",
+     "proba": [
+      0.126,
+      0.447,
+      0.427
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "medium",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-15",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "189",
+     "matching_options": [
+      "A"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-PC-02",
+      "QA-TW-02",
+      "QA-RAT-01"
+     ],
+     "scores": [
+      0.297,
+      0.169,
+      0.148
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.049,
+      0.231,
+      0.72
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-16",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "1/9",
+     "matching_options": [
+      "B"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-PROB-01",
+      "QA-NS-01",
+      "QA-PROG-01"
+     ],
+     "scores": [
+      0.579,
+      0.128,
+      0.111
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "easy",
+     "proba": [
+      0.415,
+      0.339,
+      0.247
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "easy",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-17",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "14"
+    }
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-PROG-01",
+      "QA-TW-03",
+      "QA-NS-01"
+     ],
+     "scores": [
+      0.449,
+      0.139,
+      0.129
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "medium",
+     "proba": [
+      0.216,
+      0.477,
+      0.308
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "medium",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "QA-18",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "51"
+    }
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-AVG-01",
+      "QA-NS-01",
+      "QA-TSD-03"
+     ],
+     "scores": [
+      0.368,
+      0.165,
+      0.161
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "easy",
+     "proba": [
+      0.684,
+      0.274,
+      0.042
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "easy",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "DILR-01a",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "dilr_unique_solution",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "n_solutions": 1
+    }
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "Divya"
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "DILR-ARR-01",
+      "DILR-SCH-01",
+      "DILR-DI-01"
+     ],
+     "scores": [
+      0.288,
+      0.073,
+      0.035
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "easy",
+     "proba": [
+      0.58,
+      0.326,
+      0.094
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "easy",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "DILR-01b",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "dilr_unique_solution",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "n_solutions": 1
+    }
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "0"
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "DILR-ARR-01",
+      "DILR-SCH-01",
+      "DILR-DI-01"
+     ],
+     "scores": [
+      0.261,
+      0.096,
+      0.036
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "easy",
+     "proba": [
+      0.58,
+      0.326,
+      0.094
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "easy",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "DILR-02a",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "dilr_unique_solution",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "n_solutions": 1
+    }
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "1"
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "DILR-ARR-01",
+      "DILR-SCH-01",
+      "DILR-DI-01"
+     ],
+     "scores": [
+      0.218,
+      0.11,
+      0.034
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "medium",
+     "proba": [
+      0.429,
+      0.463,
+      0.107
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "medium",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "DILR-02b",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "dilr_unique_solution",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "n_solutions": 1
+    }
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "Esha"
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "DILR-ARR-01",
+      "DILR-SCH-01",
+      "DILR-DI-01"
+     ],
+     "scores": [
+      0.26,
+      0.097,
+      0.036
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "medium",
+     "proba": [
+      0.429,
+      0.463,
+      0.107
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "medium",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "DILR-03a",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "dilr_unique_solution",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "n_solutions": 1
+    }
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "Yellow"
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "DILR-ARR-01",
+      "DILR-SCH-01",
+      "DILR-DI-01"
+     ],
+     "scores": [
+      0.27,
+      0.077,
+      0.036
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.027,
+      0.191,
+      0.782
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "DILR-03b",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "dilr_unique_solution",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "n_solutions": 1
+    }
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "Bela"
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "DILR-ARR-01",
+      "DILR-SCH-01",
+      "DILR-DI-01"
+     ],
+     "scores": [
+      0.277,
+      0.072,
+      0.035
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.027,
+      0.191,
+      0.782
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "DILR-04a",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "20100/901",
+     "matching_options": [
+      "C"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "DILR-DI-01",
+      "DILR-ARR-01",
+      "DILR-SCH-01"
+     ],
+     "scores": [
+      0.259,
+      0.033,
+      0.014
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "easy",
+     "proba": [
+      0.52,
+      0.387,
+      0.093
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "easy",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "DILR-05a",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "DILR-DI-01",
+      "DILR-ARR-01",
+      "DILR-SCH-01"
+     ],
+     "scores": [
+      0.272,
+      0.035,
+      0.034
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "medium",
+     "proba": [
+      0.288,
+      0.523,
+      0.189
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "medium",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "DILR-06a",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "2",
+     "matching_options": [
+      "C"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "DILR-DI-01",
+      "DILR-ARR-01",
+      "DILR-SCH-01"
+     ],
+     "scores": [
+      0.094,
+      0.065,
+      0.054
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.193,
+      0.311,
+      0.496
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "VARC-01",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "2413"
+    }
+   },
+   {
+    "name": "pj_coherence_rank",
+    "passed": true,
+    "severity": "info",
+    "detail": "lexical coherence model ranks the key #10 of 24",
+    "evidence": {
+     "rank": 10
+    }
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "VARC-PJ-01",
+      "VARC-OO-01",
+      "VARC-RC-01"
+     ],
+     "scores": [
+      0.301,
+      0.225,
+      0.126
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "easy",
+     "proba": [
+      0.806,
+      0.113,
+      0.081
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "easy",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "VARC-02",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "34125"
+    }
+   },
+   {
+    "name": "pj_coherence_rank",
+    "passed": true,
+    "severity": "info",
+    "detail": "lexical coherence model ranks the key #34 of 120",
+    "evidence": {
+     "rank": 34
+    }
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "VARC-PJ-01",
+      "VARC-OO-01",
+      "VARC-RC-01"
+     ],
+     "scores": [
+      0.278,
+      0.214,
+      0.117
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "medium",
+     "proba": [
+      0.057,
+      0.535,
+      0.408
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "medium",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "VARC-03",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "41325"
+    }
+   },
+   {
+    "name": "pj_coherence_rank",
+    "passed": true,
+    "severity": "info",
+    "detail": "lexical coherence model ranks the key #4 of 120",
+    "evidence": {
+     "rank": 4
+    }
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "VARC-PJ-01",
+      "VARC-OO-01",
+      "VARC-RC-01"
+     ],
+     "scores": [
+      0.265,
+      0.208,
+      0.129
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.057,
+      0.356,
+      0.587
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "VARC-04",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "3"
+    }
+   },
+   {
+    "name": "oo_topic_attribution",
+    "passed": true,
+    "severity": "info",
+    "detail": "the key is the only sentence from a different topic",
+    "evidence": {
+     "attribution": [
+      "P07",
+      "P07",
+      "P03",
+      "P07",
+      "P07"
+     ]
+    }
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "VARC-OO-01",
+      "VARC-PJ-01",
+      "VARC-RC-01"
+     ],
+     "scores": [
+      0.38,
+      0.156,
+      0.128
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": false,
+    "severity": "info",
+    "detail": "labelled easy, classifier predicts medium",
+    "evidence": {
+     "predicted": "medium",
+     "proba": [
+      0.283,
+      0.477,
+      0.24
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "medium",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "VARC-05",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "2"
+    }
+   },
+   {
+    "name": "oo_topic_attribution",
+    "passed": true,
+    "severity": "info",
+    "detail": "the key is the only sentence from a different topic",
+    "evidence": {
+     "attribution": [
+      "P04",
+      "P02",
+      "P04",
+      "P04",
+      "P04"
+     ]
+    }
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "VARC-OO-01",
+      "VARC-PJ-01",
+      "VARC-RC-01"
+     ],
+     "scores": [
+      0.383,
+      0.17,
+      0.13
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": false,
+    "severity": "info",
+    "detail": "labelled medium, classifier predicts hard",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.279,
+      0.221,
+      0.499
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "VARC-06",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "5"
+    }
+   },
+   {
+    "name": "oo_topic_attribution",
+    "passed": true,
+    "severity": "info",
+    "detail": "all sentences attributed to one topic; the odd sentence is a same-topic near-miss (cannot confirm automatically)",
+    "evidence": {
+     "attribution": [
+      "P05",
+      "P05",
+      "P05",
+      "P05",
+      "P05"
+     ]
+    }
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "VARC-OO-01",
+      "VARC-PJ-01",
+      "VARC-RC-01"
+     ],
+     "scores": [
+      0.486,
+      0.179,
+      0.175
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.368,
+      0.189,
+      0.443
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "VARC-RC-01",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "rc_evidence_verbatim",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "key is the best-supported option (margin 0.17)",
+    "evidence": {
+     "support": {
+      "A": 0.40264615416526794,
+      "B": 0.23200936615467072,
+      "C": 0.1388765275478363,
+      "D": 0.11128920316696167
+     }
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "VARC-RC-01",
+      "VARC-OO-01",
+      "VARC-PJ-01"
+     ],
+     "scores": [
+      0.319,
+      0.119,
+      0.089
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": false,
+    "severity": "info",
+    "detail": "labelled medium, classifier predicts easy",
+    "evidence": {
+     "predicted": "easy",
+     "proba": [
+      0.354,
+      0.302,
+      0.344
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "easy",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "VARC-RC-02",
+  "verdict": "review",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "rc_evidence_verbatim",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "key is the best-supported option (margin 0.01)",
+    "evidence": {
+     "support": {
+      "A": 0.0075236475095152855,
+      "B": 0.13102933764457703,
+      "C": 0.11872916668653488,
+      "D": 0.058039840310811996
+     }
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "VARC-RC-01",
+      "VARC-OO-01",
+      "VARC-PJ-01"
+     ],
+     "scores": [
+      0.301,
+      0.115,
+      0.087
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": false,
+    "severity": "warning",
+    "detail": "labelled hard, classifier predicts easy",
+    "evidence": {
+     "predicted": "easy",
+     "proba": [
+      0.354,
+      0.302,
+      0.344
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "easy",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "VARC-RC-03",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "rc_evidence_verbatim",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "key is the best-supported option (margin 0.33)",
+    "evidence": {
+     "support": {
+      "A": 0.2977704107761383,
+      "B": 0.6519739627838135,
+      "C": 0.3014966547489166,
+      "D": 0.3249572515487671
+     }
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "VARC-RC-01",
+      "VARC-OO-01",
+      "VARC-PJ-01"
+     ],
+     "scores": [
+      0.231,
+      0.156,
+      0.09
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "easy",
+     "proba": [
+      0.439,
+      0.385,
+      0.176
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "easy",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "VARC-RC-04",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "rc_evidence_verbatim",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "key is the best-supported option (margin 0.09)",
+    "evidence": {
+     "support": {
+      "A": 0.039563026279211044,
+      "B": 0.24381427466869354,
+      "C": 0.1572730541229248,
+      "D": 0.09356623142957687
+     }
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "VARC-RC-01",
+      "VARC-OO-01",
+      "VARC-PJ-01"
+     ],
+     "scores": [
+      0.242,
+      0.126,
+      0.075
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": false,
+    "severity": "info",
+    "detail": "labelled medium, classifier predicts hard",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.362,
+      0.268,
+      0.37
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 1.0
+  }
+ },
+ {
+  "question_id": "QA-LLM-01",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "75",
+     "matching_options": [
+      "B"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-TSD-01",
+      "QA-TSD-03",
+      "QA-ALG-01"
+     ],
+     "scores": [
+      0.266,
+      0.133,
+      0.106
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": false,
+    "severity": "info",
+    "detail": "labelled medium, classifier predicts hard",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.117,
+      0.289,
+      0.595
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ },
+ {
+  "question_id": "QA-LLM-02",
+  "verdict": "accept",
+  "checks": [
+   {
+    "name": "schema",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "answer_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "verified_value": "50",
+     "matching_options": [
+      "C"
+     ]
+    }
+   },
+   {
+    "name": "options_distinct",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_matches_key",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "explanation_arithmetic",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "concept_grounding",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "retrieved": [
+      "QA-RAT-01",
+      "QA-ALG-01",
+      "QA-MIX-02"
+     ],
+     "scores": [
+      0.152,
+      0.118,
+      0.116
+     ]
+    }
+   },
+   {
+    "name": "duplicate",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {}
+   },
+   {
+    "name": "difficulty_label",
+    "passed": true,
+    "severity": "info",
+    "detail": "",
+    "evidence": {
+     "predicted": "hard",
+     "proba": [
+      0.019,
+      0.327,
+      0.654
+     ]
+    }
+   }
+  ],
+  "predicted_difficulty": "hard",
+  "scores": {
+   "E1_answer_consistent": 1.0,
+   "E2_stepwise": 1.0,
+   "E3_arithmetic_ok": 1.0,
+   "E4_concept_grounded": 1.0,
+   "E5_pedagogy": 0.0
+  }
+ }
+]

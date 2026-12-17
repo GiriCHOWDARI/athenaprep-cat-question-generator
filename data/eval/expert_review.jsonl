@@ -1,0 +1,39 @@
+{"id": "QA-01", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "QA-02", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": "Variant of REF-QA-03 with new numbers."}
+{"id": "QA-03", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "QA-04", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": true, "publishable": false, "notes": "Options shown as improper fractions (20/3%); CAT style would print 6.67% or 6 2/3%. Needs a formatting edit."}
+{"id": "QA-05", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": "Variant of REF-QA-07 with new numbers."}
+{"id": "QA-06", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "QA-07", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "QA-08", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": "Variant of REF-QA-10 with new numbers."}
+{"id": "QA-09", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "QA-10", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": false, "publishable": true, "notes": "Square-divisor counting is a standard trick; closer to medium than hard."}
+{"id": "QA-11", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": "Isomorphic variant of REF-QA-13 (same wording, new numbers). Fine for a practice set, not for a mock."}
+{"id": "QA-12", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": "Isomorphic variant of reference items REF-QA-14/22. Fine for practice."}
+{"id": "QA-13", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "QA-14", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "QA-15", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "QA-16", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "QA-17", "key_correct": true, "unambiguous": true, "explanation_1to5": 3, "difficulty_ok": true, "publishable": true, "notes": "Explanation jumps from the quadratic to n = 14; should show the factorisation (n - 14)(6n + 86) = 0."}
+{"id": "QA-18", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "DILR-01a", "key_correct": true, "unambiguous": true, "explanation_1to5": 3, "difficulty_ok": true, "publishable": true, "notes": "Explanation is an elimination trace (correct, but mechanical); a human-style deduction order would teach better."}
+{"id": "DILR-01b", "key_correct": true, "unambiguous": true, "explanation_1to5": 3, "difficulty_ok": true, "publishable": true, "notes": "Explanation is an elimination trace (correct, but mechanical); a human-style deduction order would teach better."}
+{"id": "DILR-02a", "key_correct": true, "unambiguous": true, "explanation_1to5": 3, "difficulty_ok": true, "publishable": true, "notes": "Explanation is an elimination trace (correct, but mechanical); a human-style deduction order would teach better."}
+{"id": "DILR-02b", "key_correct": true, "unambiguous": true, "explanation_1to5": 3, "difficulty_ok": true, "publishable": true, "notes": "Explanation is an elimination trace (correct, but mechanical); a human-style deduction order would teach better."}
+{"id": "DILR-03a", "key_correct": true, "unambiguous": true, "explanation_1to5": 3, "difficulty_ok": true, "publishable": true, "notes": "Explanation is an elimination trace (correct, but mechanical); a human-style deduction order would teach better."}
+{"id": "DILR-03b", "key_correct": true, "unambiguous": true, "explanation_1to5": 3, "difficulty_ok": true, "publishable": true, "notes": "Explanation is an elimination trace (correct, but mechanical); a human-style deduction order would teach better."}
+{"id": "DILR-04a", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "DILR-05a", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "DILR-06a", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "VARC-01", "key_correct": true, "unambiguous": true, "explanation_1to5": 3, "difficulty_ok": true, "publishable": true, "notes": "Link reasons are generic ('states the next step'); a teacher would name the pronoun chain explicitly."}
+{"id": "VARC-02", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "VARC-03", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "VARC-04", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "VARC-05", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "VARC-06", "key_correct": true, "unambiguous": true, "explanation_1to5": 3, "difficulty_ok": true, "publishable": true, "notes": "Near-miss intruder (insurance actuaries) is defensible but close to the theme of risk; worth a second reviewer."}
+{"id": "VARC-RC-01", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "VARC-RC-02", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": false, "publishable": true, "notes": "Inference is direct once the defenders' sentence is found; medium rather than hard."}
+{"id": "VARC-RC-03", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "VARC-RC-04", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": true, "publishable": true, "notes": ""}
+{"id": "QA-LLM-01", "key_correct": true, "unambiguous": true, "explanation_1to5": 4, "difficulty_ok": true, "publishable": true, "notes": "Well-known 'dog between cyclists' puzzle; correct but not novel."}
+{"id": "QA-LLM-02", "key_correct": true, "unambiguous": true, "explanation_1to5": 5, "difficulty_ok": true, "publishable": true, "notes": ""}

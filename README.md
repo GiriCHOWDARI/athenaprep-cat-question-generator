@@ -63,13 +63,21 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-No API key is needed for the template generators, the validator, the tests or the evaluation. For the Claude backend, run `ant auth login` (or set `ANTHROPIC_API_KEY`). The model defaults to `claude-opus-5-5`; override it with `CATQGEN_MODEL`.
+No API key is needed for the template generators, the validator, the tests or the evaluation. LLM backends:
+
+| Backend | Credentials | Model (env override) |
+|---|---|---|
+| `claude` | `ant auth login`, or set `ANTHROPIC_API_KEY` | `claude-opus-5-5` (`CATQGEN_MODEL`) |
+| `groq` | set `GROQ_API_KEY` (`pip install openai`) | `llama-3.3-70b-versatile` (`CATQGEN_GROQ_MODEL`, e.g. `openai/gpt-oss-120b`) |
+| `openai` | set `OPENAI_API_KEY` | `gpt-4o` (`CATQGEN_OPENAI_MODEL`) |
+
+Groq is called through its OpenAI-compatible endpoint (`https://api.groq.com/openai/v1`) with JSON mode on. Keys are read only from the environment; never commit them.
 
 ## Usage
 
 ```bash
 python -m catqgen demo                 # 30-second demonstration: generate, corrupt, catch
-python -m pytest -q                    # 64 tests
+python -m pytest -q                    # 70 tests
 python -m catqgen evaluate             # rebuild the dataset + all reports in outputs/
 
 # generate with templates (no key needed)
@@ -81,6 +89,12 @@ python -m catqgen generate --section VARC --topic odd --difficulty hard -v
 python -m catqgen generate --backend claude --section QA --topic "Time & Work" --difficulty hard -n 3 --out outputs/new.json
 python -m catqgen generate --backend claude --section VARC --topic "Reading Comprehension" \
     --passage-file examples/passage.txt --difficulty medium --judge claude
+
+# generate with Groq instead (export GROQ_API_KEY first)
+python -m catqgen generate --backend groq --section QA --topic "Profit & Loss" --difficulty medium -n 3 --judge groq
+
+# web UI + JSON API (same as the Catalyst deployment)
+pip install flask && python app.py     # http://localhost:9000
 
 # validate any JSON file of questions
 python -m catqgen validate outputs/generated_questions.json
@@ -123,6 +137,17 @@ Demonstration output ([docs/demo_transcript.txt](docs/demo_transcript.txt)):
 }
 ```
 
+## Web service and Zoho Catalyst deployment
+
+`app.py` is a small Flask service with a browser UI and a JSON API:
+
+- `GET /` UI: pick backend, section, topic and difficulty, then see each question with its verdict and every check.
+- `POST /api/generate` with `{"section","topic","difficulty","n","seed","backend","passage","judge"}`.
+- `POST /api/validate` with `{"questions": [...]}` (any items in the project schema).
+- `GET /api/options`, `GET /health`.
+
+It runs on Zoho Catalyst AppSail (Python 3.12 managed runtime). `bash scripts/build_appsail.sh` builds `build/appsail/` (code, data and Linux wheels, about 245 MB), and [deploy/catalyst/README.md](deploy/catalyst/README.md) has the CLI steps. Set `GROQ_API_KEY` as an AppSail environment variable in the Catalyst console; the template backend works without it.
+
 ## Repository layout
 
 ```
@@ -132,8 +157,11 @@ catqgen/
   retrieval/             hybrid TF-IDF + FAISS index, knowledge base
   validation/            checks, sandbox, coherence, duplicates, difficulty, llm_judge, pipeline
   evaluation/            fault injection, metrics, reports
-  llm.py                 Claude / OpenAI clients with a JSONL response cache (replayable)
+  llm.py                 Claude / Groq / OpenAI clients with a JSONL response cache (replayable)
+  service.py             generate/validate operations behind the web service
   dataset.py, cli.py
+app.py                   Flask web UI + JSON API (Catalyst AppSail entry point)
+deploy/catalyst/         app-config.json and deployment guide
 data/
   knowledge_base/        concepts.jsonl (30 notes), reference_questions.jsonl (27 verified items)
   passages.jsonl         source paragraphs for VARC items
@@ -142,8 +170,8 @@ data/
 outputs/                 generated dataset, validation report, evaluation report, reviewer queue
 docs/                    PDF documentation, its Markdown source, demo transcript
 examples/                sample generation requests, sample LLM responses, sample passage
-scripts/                 build_reference_bank.py, build_pdf.py
-tests/                   64 tests (generators, validator, sandbox, LLM path with a fake client, retrieval)
+scripts/                 build_reference_bank.py, build_pdf.py, build_appsail.sh
+tests/                   70 tests (generators, validator, sandbox, LLM path with a fake client, Groq adapter, web API, retrieval)
 ```
 
 ## Assumptions, limitations, dependencies
@@ -151,6 +179,7 @@ tests/                   64 tests (generators, validator, sandbox, LLM path with
 - **Content.** The concept notes, reference questions and passages are original and were written for this project (public CAT papers are copyrighted). They follow the CAT format: MCQ and TITA, three sections, Indian conventions.
 - **LLM samples.** 33 of the 39 sample items come from the template generators. The other 6 (4 RC, 2 QA) were written by Claude Opus 5.5 in an interactive session that followed the same RAG prompt. No API key was available while building, so the batch Claude path is tested offline with a fake client and a replay cache. With a key, the same commands produce live generations.
 - **Difficulty** is the weakest signal. The classifier reaches 80% on item types it was trained on but 46% on unseen ones. A mismatch therefore only routes an item to review. The real fix is IRT calibration from student responses (see the docs, section 9).
-- **Verbal ambiguity** (para-jumbles, near-miss odd-one-out) cannot be judged reliably offline. Use `--judge claude` for VARC in production.
+- **Verbal ambiguity** (para-jumbles, near-miss odd-one-out) cannot be judged reliably offline. Use `--judge claude` (or `--judge groq`) for VARC in production.
 - **Expert review** in the report was done by the author with AI assistance. It is a sanity check, not an independent faculty audit.
-- **Dependencies:** numpy, scikit-learn, faiss-cpu, sympy, reportlab, pytest. Optional: anthropic, openai, sentence-transformers.
+- **Groq path.** The Groq adapter is tested offline with a fake client (no Groq key or network access was available while building). Open-weight models follow the JSON schema less reliably than Claude, so expect a few more parse failures and review verdicts; the validator catches them either way.
+- **Dependencies:** numpy, scikit-learn, faiss-cpu (optional; NumPy fallback), sympy, reportlab, pytest. Optional: anthropic, openai (Groq/OpenAI), flask (web service), sentence-transformers.

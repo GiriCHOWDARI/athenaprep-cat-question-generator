@@ -1,4 +1,4 @@
-"""Thin LLM client layer so generation / judging can run on Claude, OpenAI or a replay cache.
+"""Thin LLM client layer so generation / judging can run on Claude, Groq, OpenAI or a replay cache.
 
 The pipeline only needs `complete(system, prompt) -> str`.  Every response is
 appended to a JSONL cache keyed by a hash of (model, system, prompt), which
@@ -28,10 +28,11 @@ def _key(model: str, system: str, prompt: str) -> str:
 class CachedClient:
     """Wraps any client with a JSONL response cache (also the replay source for tests)."""
 
-    def __init__(self, inner: "LLMClient | None", cache_path: Path = ROOT / "outputs" / "llm_cache.jsonl", model: str | None = None):
+    def __init__(self, inner: "LLMClient | None", cache_path: "Path | str | None" = None, model: str | None = None):
         self.inner = inner
         self.model = inner.model if inner else (model or "replay")
-        self.path = Path(cache_path)
+        # CATQGEN_LLM_CACHE lets read-only deployments (e.g. Catalyst AppSail) point the cache at /tmp
+        self.path = Path(cache_path or os.environ.get("CATQGEN_LLM_CACHE") or ROOT / "outputs" / "llm_cache.jsonl")
         self.cache: dict[str, str] = {}
         if self.path.exists():
             for line in self.path.read_text(encoding="utf-8").splitlines():
@@ -102,9 +103,62 @@ class OpenAIClient:
         return r.choices[0].message.content or ""
 
 
+class GroqClient(OpenAIClient):
+    """Groq via its OpenAI-compatible endpoint (fast open-weight models).
+
+    Credentials: GROQ_API_KEY (never commit it; on Catalyst set it as an
+    AppSail environment variable).  Model defaults to llama-3.3-70b-versatile;
+    override with CATQGEN_GROQ_MODEL (e.g. openai/gpt-oss-120b).  JSON mode is
+    requested because every generator/judge prompt asks for one JSON object.
+    """
+
+    BASE_URL = "https://api.groq.com/openai/v1"
+
+    def __init__(self, model: str | None = None, api_key: str | None = None):
+        from openai import OpenAI
+
+        key = api_key or os.environ.get("GROQ_API_KEY")
+        if not key:
+            raise RuntimeError("GROQ_API_KEY is not set")
+        self.client = OpenAI(api_key=key, base_url=os.environ.get("GROQ_BASE_URL", self.BASE_URL))
+        self.model = model or os.environ.get("CATQGEN_GROQ_MODEL", "llama-3.3-70b-versatile")
+
+    def complete(self, system: str, prompt: str, max_tokens: int = 4000) -> str:
+        msgs = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+        try:
+            r = self.client.chat.completions.create(
+                model=self.model, max_tokens=max_tokens, temperature=0.4,
+                response_format={"type": "json_object"}, messages=msgs,
+            )
+        except Exception as e:  # some models reject json mode; retry plain
+            if "response_format" not in str(e) and "json" not in str(e).lower():
+                raise
+            r = self.client.chat.completions.create(
+                model=self.model, max_tokens=max_tokens, temperature=0.4, messages=msgs,
+            )
+        return r.choices[0].message.content or ""
+
+
+BACKENDS = ("claude", "groq", "openai", "replay")
+
+
+def default_backend() -> str:
+    """Pick a live backend from the environment (used by the web service)."""
+    explicit = os.environ.get("CATQGEN_BACKEND")
+    if explicit:
+        return explicit
+    if os.environ.get("GROQ_API_KEY"):
+        return "groq"
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        return "claude"
+    return "template"
+
+
 def make_client(backend: str) -> CachedClient:
     if backend == "claude":
         return CachedClient(AnthropicClient())
+    if backend == "groq":
+        return CachedClient(GroqClient())
     if backend == "openai":
         return CachedClient(OpenAIClient())
     if backend == "replay":

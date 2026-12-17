@@ -108,7 +108,7 @@ For a request (section, topic, difficulty) the generator:
 4. asks for one JSON object in the project schema plus `solution_code` (QA) or verbatim `evidence` spans (RC) and a rationale for each distractor;
 5. parses it into a `Question` and sends it to the validator.
 
-The default model is Claude Opus 5.5 (`claude-opus-5-5`), called through the official `anthropic` SDK with streaming, explicit effort and server-side refusal fallback. Every response is cached in `outputs/llm_cache.jsonl`, keyed by a hash of the model and prompt, so runs are reproducible and tests can replay real outputs offline.
+The default model is Claude Opus 5.5 (`claude-opus-5-5`), called through the official `anthropic` SDK with streaming, explicit effort and server-side refusal fallback. Groq (`--backend groq`, default `llama-3.3-70b-versatile`) is supported through its OpenAI-compatible endpoint with JSON mode, as a fast, low-cost alternative for bulk drafts; the same validator decides what is accepted, so the choice of generator does not change the quality bar. Every response is cached in `outputs/llm_cache.jsonl`, keyed by a hash of the model and prompt, so runs are reproducible and tests can replay real outputs offline.
 
 ## 5. Validation and retrieval architecture
 
@@ -242,7 +242,7 @@ Automation decides what reviewers look at. It does not replace them.
 - Offline VARC ambiguity checks are weak without the LLM judge.
 - The expert review in this report was done by the system's author (with AI assistance), not by an independent CAT faculty member. It is a sanity check, not an independent audit.
 
-**Dependencies.** Python 3.10+, numpy, scikit-learn, faiss-cpu, sympy; optional: anthropic (Claude backend and judge), openai (alternative backend), sentence-transformers (dense embeddings), reportlab (builds this PDF), pytest.
+**Dependencies.** Python 3.10+, numpy, scikit-learn, sympy, faiss-cpu (optional; exact NumPy fallback); optional: anthropic (Claude backend and judge), openai (Groq and OpenAI backends), flask (web service), sentence-transformers (dense embeddings), reportlab (builds this PDF), pytest.
 
 ## 12. Setup and demonstration
 
@@ -253,7 +253,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 python -m catqgen demo                    # 30-second end-to-end demonstration
-python -m pytest -q                       # 64 tests
+python -m pytest -q                       # 70 tests
 python -m catqgen evaluate                # rebuilds the dataset and every report in outputs/
 
 # template generation (no API key needed)
@@ -264,8 +264,13 @@ python -m catqgen generate --section DILR --topic di --difficulty medium -v
 python -m catqgen generate --backend claude --section QA --topic "Time & Work" --difficulty hard -n 3 --out outputs/new.json
 python -m catqgen generate --backend claude --section VARC --topic "Reading Comprehension" \
        --passage-file examples/passage.txt --difficulty medium --judge claude
+python -m catqgen generate --backend groq --section QA --topic "Profit & Loss" -n 3   # needs GROQ_API_KEY
 python -m catqgen validate outputs/new.json
+
+python app.py                             # web UI + JSON API on port 9000 (pip install flask)
 ```
+
+**Deployment on Zoho Catalyst.** The same service runs on Catalyst AppSail (Python 3.12 managed runtime): `scripts/build_appsail.sh` builds the deployable folder, `deploy/catalyst/app-config.json` sets the start command (`python3 -u app.py`, port from `X_ZOHO_CATALYST_LISTEN_PORT`) and 512 MB memory, and the Groq key is set as an AppSail environment variable in the console, never in the repository.
 
 Demonstration output (`python -m catqgen demo`, also in `docs/demo_transcript.txt`): one hard item per section is generated and accepted. Then three faults are injected. A wrong key is rejected because the independent solver gives option A while the key says B. A DILR set with one clue removed is rejected because six arrangements now satisfy the clues and the answer differs across them. A paraphrase of a reference question is sent to review as a numeric-signature duplicate.
 

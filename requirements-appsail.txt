@@ -1,0 +1,9 @@
+# Runtime dependencies for the web service on Zoho Catalyst AppSail (Python 3.12).
+# faiss-cpu is optional (the index falls back to NumPy, which is exact and fast at
+# this size) and is left out to keep the bundle well under AppSail's storage.
+flask>=3.0
+numpy>=1.26
+scikit-learn>=1.5
+sympy>=1.12
+openai>=1.40          # Groq (OpenAI-compatible) and OpenAI backends
+# anthropic>=2.20     # uncomment to also offer the Claude backend (+22 MB)

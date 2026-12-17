@@ -1,0 +1,11 @@
+{
+  "command": "python3 -u app.py",
+  "buildPath": "<absolute path to build/appsail, filled in by `catalyst appsail:add`>",
+  "stack": "python_3_12",
+  "env_variables": {
+    "CATQGEN_BACKEND": "groq",
+    "CATQGEN_GROQ_MODEL": "llama-3.3-70b-versatile"
+  },
+  "memory": 512,
+  "scripts": {}
+}

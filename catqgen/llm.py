@@ -9,10 +9,13 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import threading
 from pathlib import Path
 from typing import Protocol
 
 from .paths import ROOT
+
+_cache_lock = threading.Lock()
 
 
 class LLMClient(Protocol):
@@ -47,10 +50,11 @@ class CachedClient:
         if self.inner is None:
             raise KeyError("No cached response and no live LLM client configured")
         out = self.inner.complete(system, prompt, max_tokens)
-        self.cache[k] = out
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.path, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"key": k, "model": self.model, "response": out}) + "\n")
+        with _cache_lock:  # the web service calls the LLM from several threads at once
+            self.cache[k] = out
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.path, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"key": k, "model": self.model, "response": out}) + "\n")
         return out
 
 
@@ -107,8 +111,8 @@ class GroqClient(OpenAIClient):
     """Groq via its OpenAI-compatible endpoint (fast open-weight models).
 
     Credentials: GROQ_API_KEY (never commit it; on Catalyst set it as an
-    AppSail environment variable).  Model defaults to llama-3.3-70b-versatile;
-    override with CATQGEN_GROQ_MODEL (e.g. openai/gpt-oss-120b).  JSON mode is
+    AppSail environment variable).  Model defaults to openai/gpt-oss-120b (Groq retired
+    llama-3.3-70b-versatile in Aug 2026); override with CATQGEN_GROQ_MODEL.  JSON mode is
     requested because every generator/judge prompt asks for one JSON object.
     """
 
@@ -120,8 +124,10 @@ class GroqClient(OpenAIClient):
         key = api_key or os.environ.get("GROQ_API_KEY")
         if not key:
             raise RuntimeError("GROQ_API_KEY is not set")
-        self.client = OpenAI(api_key=key, base_url=os.environ.get("GROQ_BASE_URL", self.BASE_URL))
-        self.model = model or os.environ.get("CATQGEN_GROQ_MODEL", "llama-3.3-70b-versatile")
+        # More retries than the SDK default: free-tier Groq keys hit 429 rate limits quickly, and the SDK backs off.
+        self.client = OpenAI(api_key=key, base_url=os.environ.get("GROQ_BASE_URL", self.BASE_URL),
+                             max_retries=int(os.environ.get("CATQGEN_LLM_RETRIES", "4")), timeout=90.0)
+        self.model = model or os.environ.get("CATQGEN_GROQ_MODEL", "openai/gpt-oss-120b")
 
     def complete(self, system: str, prompt: str, max_tokens: int = 4000) -> str:
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]

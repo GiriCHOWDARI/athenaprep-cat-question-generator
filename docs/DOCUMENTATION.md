@@ -108,7 +108,7 @@ For a request (section, topic, difficulty) the generator:
 4. asks for one JSON object in the project schema plus `solution_code` (QA) or verbatim `evidence` spans (RC) and a rationale for each distractor;
 5. parses it into a `Question` and sends it to the validator.
 
-The default model is Claude Opus 5.5 (`claude-opus-5-5`), called through the official `anthropic` SDK with streaming, explicit effort and server-side refusal fallback. Groq (`--backend groq`, default `llama-3.3-70b-versatile`) is supported through its OpenAI-compatible endpoint with JSON mode, as a fast, low-cost alternative for bulk drafts; the same validator decides what is accepted, so the choice of generator does not change the quality bar. Every response is cached in `outputs/llm_cache.jsonl`, keyed by a hash of the model and prompt, so runs are reproducible and tests can replay real outputs offline.
+The default model is Claude Opus 5.5 (`claude-opus-5-5`), called through the official `anthropic` SDK with streaming, explicit effort and server-side refusal fallback. Groq (`--backend groq`, default `openai/gpt-oss-120b`) is supported through its OpenAI-compatible endpoint with JSON mode, as a fast, low-cost alternative for bulk drafts; the same validator decides what is accepted, so the choice of generator does not change the quality bar. Every response is cached in `outputs/llm_cache.jsonl`, keyed by a hash of the model and prompt, so runs are reproducible and tests can replay real outputs offline.
 
 ## 5. Validation and retrieval architecture
 

@@ -38,7 +38,7 @@ In the Catalyst console, go to **AppSail → your app → Configuration → Envi
 | Key | Value |
 |---|---|
 | `GROQ_API_KEY` | your key |
-| `CATQGEN_GROQ_MODEL` | `llama-3.3-70b-versatile` (or `openai/gpt-oss-120b`) |
+| `CATQGEN_GROQ_MODEL` | `openai/gpt-oss-120b` (Groq retired `llama-3.3-70b-versatile` in Aug 2026) |
 
 Then restart or redeploy the service. Don't put the key in `app-config.json`, because that file lives next to the code and is easy to commit by mistake. Once the key is set, `GET /health` lists `groq` under `backends`, and the UI offers it.
 

@@ -4,7 +4,12 @@
   GET  /health        liveness
   GET  /api/options   sections, templates, backends that have credentials configured
   POST /api/generate  {"section","topic","difficulty","n","seed","backend","passage","judge"}
+  POST /api/jobs      same body as /api/generate; returns {"job_id"} at once and runs in the background
+  GET  /api/jobs/<id> {"status": "running"|"done"|"error", "result": <generate response>, "elapsed_s"}
   POST /api/validate  {"questions": [<Question dict>, ...], "judge": optional}
+
+Catalyst's AppSail gateway ends a request that runs longer than about 40-60 s with a 408, and a
+batch of 5 LLM questions with the blind-solve judge can take longer, so the UI uses /api/jobs.
 
 Credentials come only from environment variables (GROQ_API_KEY, ANTHROPIC_API_KEY,
 OPENAI_API_KEY); with none set, the deterministic template backend still works.
@@ -56,6 +61,20 @@ def generate():
         return _json({"error": str(e)}, 400)
     except Exception as e:  # surface upstream LLM errors without a stack trace
         return _json({"error": f"{type(e).__name__}: {e}"}, 502)
+
+
+@app.post("/api/jobs")
+def create_job():
+    try:
+        return _json({"job_id": service.start_job(request.get_json(force=True, silent=True) or {})}, 202)
+    except ValueError as e:
+        return _json({"error": str(e)}, 400)
+
+
+@app.get("/api/jobs/<jid>")
+def get_job(jid: str):
+    j = service.job(jid)
+    return _json(j, 200) if j else _json({"error": "unknown or expired job"}, 404)
 
 
 @app.post("/api/validate")
@@ -133,9 +152,15 @@ function card(it){const q=it.question,r=it.report,fails=r.checks.filter(c=>!c.pa
 $('#f').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),body=Object.fromEntries(fd.entries());
  if($('#freetopic').value.trim())body.topic=$('#freetopic').value.trim();
  if($('#judge').checked)body.judge=OPT.backends.find(b=>b!=='template');
- $('#go').disabled=true;$('#status').textContent='Working… (LLM backends take 5–30 s per question)';
- try{const res=await fetch('api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await res.json();
-  if(!res.ok)throw new Error(d.error||res.status);
+ $('#go').disabled=true;$('#status').textContent='Working… (LLM backends take 10–60 s for a batch)';
+ try{const res=await fetch('api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await res.json();
+  if(!res.ok)throw new Error(j.error||res.status);
+  let d;for(;;){await new Promise(r=>setTimeout(r,2000));
+   const pr=await fetch('api/jobs/'+j.job_id);const s=await pr.json();
+   if(!pr.ok)throw new Error(s.error||pr.status);
+   if(s.status==='done'){d=s.result;break;}
+   if(s.status==='error')throw new Error(s.error);
+   $('#status').textContent=`Working… ${s.elapsed_s} s`;}
   $('#out').innerHTML=(d.errors||[]).map(x=>`<div class="card err">${esc(x)}</div>`).join('')+(d.items.map(card).join('')||'<div class="card">No questions produced.</div>');
   $('#status').textContent=`${d.items.length} item(s) from ${d.model||'templates'}`;}
  catch(err){$('#out').innerHTML=`<div class="card err">${esc(err.message)}</div>`;$('#status').textContent='';}

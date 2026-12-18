@@ -32,7 +32,7 @@ def test_groq_uses_openai_compatible_endpoint(monkeypatch):
     monkeypatch.delenv("CATQGEN_GROQ_MODEL", raising=False)
     c = llm.GroqClient()
     assert str(c.client.base_url).rstrip("/") == "https://api.groq.com/openai/v1"
-    assert c.model == "llama-3.3-70b-versatile"
+    assert c.model == "openai/gpt-oss-120b"
 
 
 def test_groq_requests_json_mode_and_falls_back(monkeypatch):

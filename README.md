@@ -68,7 +68,7 @@ No API key is needed for the template generators, the validator, the tests or th
 | Backend | Credentials | Model (env override) |
 |---|---|---|
 | `claude` | `ant auth login`, or set `ANTHROPIC_API_KEY` | `claude-opus-5-5` (`CATQGEN_MODEL`) |
-| `groq` | set `GROQ_API_KEY` (`pip install openai`) | `llama-3.3-70b-versatile` (`CATQGEN_GROQ_MODEL`, e.g. `openai/gpt-oss-120b`) |
+| `groq` | set `GROQ_API_KEY` (`pip install openai`) | `openai/gpt-oss-120b` (`CATQGEN_GROQ_MODEL`) |
 | `openai` | set `OPENAI_API_KEY` | `gpt-4o` (`CATQGEN_OPENAI_MODEL`) |
 
 Groq is called through its OpenAI-compatible endpoint (`https://api.groq.com/openai/v1`) with JSON mode on. Keys are read only from the environment; never commit them.

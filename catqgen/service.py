@@ -8,6 +8,9 @@ from __future__ import annotations
 
 import os
 import threading
+import time
+import uuid
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 
 from .schema import DIFFICULTIES, Question
@@ -15,6 +18,8 @@ from .schema import DIFFICULTIES, Question
 SECTIONS = ("QA", "DILR", "VARC")
 MAX_N = 5
 _lock = threading.Lock()
+# Parallel LLM calls per request. Kept low because free-tier Groq keys have tight per-minute limits.
+CONCURRENCY = max(1, int(os.environ.get("CATQGEN_LLM_CONCURRENCY", "3")))
 
 
 @lru_cache(maxsize=1)
@@ -52,7 +57,7 @@ def options() -> dict:
         "varc_topics": ["jumble", "odd", "rc (LLM backends, needs a passage)"],
         "backends": live_backends(),
         "default_backend": default_backend() if default_backend() in live_backends() else "template",
-        "groq_model": os.environ.get("CATQGEN_GROQ_MODEL", "llama-3.3-70b-versatile"),
+        "groq_model": os.environ.get("CATQGEN_GROQ_MODEL", "openai/gpt-oss-120b"),
         "max_n": MAX_N,
     }
 
@@ -77,32 +82,41 @@ def _template_items(section: str, topic: str | None, difficulty: str, n: int, se
 
 
 def _llm_items(backend: str, section: str, topic: str | None, difficulty: str, n: int,
-               passage: str | None, errors: list[str]) -> list[Question]:
+               passage: str | None, errors: list[str], judge: str | None = None) -> list[tuple[Question, list | None]]:
+    """Generate n items in parallel; when a judge is set, blind-solve each item as soon as it exists.
+
+    Sequential calls (n generations + 3 judge samples each) took over a minute for n=5, past the
+    AppSail gateway limit, so the calls overlap here and the UI runs long batches as background jobs.
+    """
     from .generators.llm_generator import generate_llm_question
+    from .validation.llm_judge import llm_judge
     kb = validator().kb
     topic = topic or {"QA": "Time & Work", "DILR": "Seating arrangement", "VARC": "Reading comprehension"}[section]
     avoid = [q.stem for q in kb.reference if q.topic == topic]
-    qs: list[Question] = []
-    for i in range(n):
+
+    def one(i: int):
         try:
             q = generate_llm_question(client(backend), kb, f"{section}-{backend.upper()}-{i + 1:02d}", section, topic,
-                                      difficulty, passage, avoid)
+                                      difficulty, passage, avoid, variant=(i + 1, n))
         except Exception as e:  # one bad generation should not sink the batch
             errors.append(f"generation {i + 1} failed: {e}")
-            continue
-        avoid.append(q.stem)
-        qs.append(q)
-    return qs
+            return None
+        jc = None
+        if judge and q.options is not None:
+            jc = llm_judge(q, client(judge), validator().judge_samples)
+        return q, jc
+
+    with ThreadPoolExecutor(max_workers=min(CONCURRENCY, n)) as ex:
+        return [r for r in ex.map(one, range(n)) if r is not None]
 
 
-def _report(q: Question, judge: str | None) -> dict:
+def _report(q: Question, judge: str | None, judge_checks: list | None = None) -> dict:
     v = validator()
-    with _lock:  # the validator's duplicate index and judge client are shared state
-        v.judge_client = client(judge) if judge else None
-        try:
-            rep = v.validate(q, register=False)
-        finally:
-            v.judge_client = None
+    if judge and judge_checks is None:
+        from .validation.llm_judge import llm_judge
+        judge_checks = llm_judge(q, client(judge), v.judge_samples)  # outside the lock: slow network calls
+    with _lock:  # the validator's duplicate index is shared state
+        rep = v.validate(q, register=False, judge_checks=judge_checks)
     return rep.to_dict()
 
 
@@ -124,9 +138,16 @@ def generate(req: dict) -> dict:
     if judge and judge not in live_backends()[1:]:
         raise ValueError(f"judge '{judge}' is not available")
     errors: list[str] = []
-    qs = (_template_items(section, topic, difficulty, n, seed) if backend == "template"
-          else _llm_items(backend, section, topic, difficulty, n, passage, errors))
-    items = [{"question": q.to_dict(), "report": _report(q, judge)} for q in qs]
+    if backend == "template":
+        pairs = [(q, None) for q in _template_items(section, topic, difficulty, n, seed)]
+        if judge:  # template items: run the judge for all of them in parallel too
+            from .validation.llm_judge import llm_judge
+            with ThreadPoolExecutor(max_workers=CONCURRENCY) as ex:
+                jcs = list(ex.map(lambda q: llm_judge(q, client(judge), validator().judge_samples), [q for q, _ in pairs]))
+            pairs = [(q, jc) for (q, _), jc in zip(pairs, jcs)]
+    else:
+        pairs = _llm_items(backend, section, topic, difficulty, n, passage, errors, judge)
+    items = [{"question": q.to_dict(), "report": _report(q, judge, jc)} for q, jc in pairs]
     return {"backend": backend, "model": None if backend == "template" else client(backend).model,
             "items": items, "errors": errors}
 
@@ -141,3 +162,50 @@ def validate(payload) -> dict:
         q = Question.from_dict(d)
         out.append({"question": q.to_dict(), "report": _report(q, judge)})
     return {"items": out}
+
+
+# ---- background jobs: the UI uses these so a long batch never hits the HTTP gateway's time limit ----
+_jobs: dict[str, dict] = {}
+_jobs_lock = threading.Lock()
+JOB_TTL = 3600
+
+
+def start_job(req: dict) -> str:
+    """Validate the request now (so bad input still fails fast), then run generate() in a thread."""
+    section = (req.get("section") or "QA").upper()
+    backend = req.get("backend") or "template"
+    if section not in SECTIONS:
+        raise ValueError(f"section must be one of {SECTIONS}")
+    if backend not in live_backends():
+        raise ValueError(f"backend '{backend}' is not available; configured: {live_backends()}")
+    jid = uuid.uuid4().hex
+    now = time.time()
+    with _jobs_lock:
+        for k in [k for k, j in _jobs.items() if now - j["created"] > JOB_TTL]:
+            del _jobs[k]
+        _jobs[jid] = {"status": "running", "created": now}
+
+    def run():
+        try:
+            res = {"status": "done", "result": generate(req)}
+        except ValueError as e:
+            res = {"status": "error", "error": str(e), "code": 400}
+        except Exception as e:  # upstream LLM errors
+            res = {"status": "error", "error": f"{type(e).__name__}: {e}", "code": 502}
+        with _jobs_lock:
+            if jid in _jobs:
+                _jobs[jid].update(res, finished=time.time())
+
+    threading.Thread(target=run, daemon=True).start()
+    return jid
+
+
+def job(jid: str) -> dict | None:
+    with _jobs_lock:
+        j = _jobs.get(jid)
+        if j is None:
+            return None
+        out = {k: v for k, v in j.items() if k != "created"}
+    out["elapsed_s"] = round((out.get("finished") or time.time()) - j["created"], 1)
+    out.pop("finished", None)
+    return out

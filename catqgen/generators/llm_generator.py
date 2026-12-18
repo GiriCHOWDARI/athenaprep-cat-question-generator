@@ -57,7 +57,7 @@ SCHEMA_VARC_RC = """{
 
 
 def build_prompt(kb: KnowledgeBase, section: str, topic: str, difficulty: str, passage: str | None = None,
-                 avoid: list[str] | None = None) -> tuple[str, dict[str, Any]]:
+                 avoid: list[str] | None = None, variant: tuple[int, int] | None = None) -> tuple[str, dict[str, Any]]:
     query = f"{section} {topic}"
     concepts = kb.retrieve_concepts(query, k=3, section=section)
     examples = kb.retrieve_examples(query, k=2, section=section, topic=topic) or kb.retrieve_examples(query, k=2, section=section)
@@ -75,6 +75,11 @@ def build_prompt(kb: KnowledgeBase, section: str, topic: str, difficulty: str, p
         parts += ["Passage the question must be based on:", passage]
     if avoid:
         parts += ["Do not produce anything similar to these existing stems:", "\n".join(f"- {a}" for a in avoid[:10])]
+    if variant and variant[1] > 1:
+        # Items of a batch are generated in parallel, so they cannot see each other's stems.
+        i, n = variant
+        parts += [f"This is item {i} of a set of {n} written at the same time. Use a scenario, sub-topic angle and numbers "
+                  f"that the other {n - 1} items are unlikely to use (make item {i} distinctive)."]
     parts += [
         "Rules: exactly one option is correct; options are distinct and of similar length and form; no 'all/none of the above'; "
         "state units and rounding explicitly; every number in the explanation must be arithmetically correct.",
@@ -85,8 +90,9 @@ def build_prompt(kb: KnowledgeBase, section: str, topic: str, difficulty: str, p
 
 
 def generate_llm_question(client: LLMClient, kb: KnowledgeBase, qid: str, section: str, topic: str, difficulty: str,
-                          passage: str | None = None, avoid: list[str] | None = None) -> Question:
-    prompt, meta = build_prompt(kb, section, topic, difficulty, passage, avoid)
+                          passage: str | None = None, avoid: list[str] | None = None,
+                          variant: tuple[int, int] | None = None) -> Question:
+    prompt, meta = build_prompt(kb, section, topic, difficulty, passage, avoid, variant)
     raw = client.complete(SYSTEM, prompt)
     d = extract_json(raw)
     return question_from_llm_json(d, qid, section, difficulty, client.model, passage, meta)

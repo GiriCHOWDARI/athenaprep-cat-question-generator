@@ -18,7 +18,8 @@ class Validator:
         self.judge_client = judge_client
         self.judge_samples = judge_samples
 
-    def validate(self, q: Question, register: bool = True) -> ValidationReport:
+    def validate(self, q: Question, register: bool = True, judge_checks: list[CheckResult] | None = None) -> ValidationReport:
+        """`judge_checks`: LLM-judge results computed by the caller (e.g. in parallel); skips the built-in judge call."""
         checks: list[CheckResult] = []
         checks += check_schema(q)
         if checks[0].passed:
@@ -27,7 +28,9 @@ class Validator:
             checks += check_stem_clarity(q)
             checks += check_explanation(q)
             checks += check_concept_grounding(q, self.kb)
-            if self.judge_client is not None:
+            if judge_checks is not None:
+                checks += judge_checks
+            elif self.judge_client is not None:
                 from .llm_judge import llm_judge
                 checks += llm_judge(q, self.judge_client, self.judge_samples)
         # duplicates

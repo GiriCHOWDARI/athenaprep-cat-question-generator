@@ -4,7 +4,7 @@
   "stack": "python_3_12",
   "env_variables": {
     "CATQGEN_BACKEND": "groq",
-    "CATQGEN_GROQ_MODEL": "llama-3.3-70b-versatile"
+    "CATQGEN_GROQ_MODEL": "openai/gpt-oss-120b"
   },
   "memory": 512,
   "scripts": {}

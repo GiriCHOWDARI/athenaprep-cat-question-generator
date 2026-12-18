@@ -152,7 +152,7 @@ function card(it){const q=it.question,r=it.report,fails=r.checks.filter(c=>!c.pa
 $('#f').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),body=Object.fromEntries(fd.entries());
  if($('#freetopic').value.trim())body.topic=$('#freetopic').value.trim();
  if($('#judge').checked)body.judge=OPT.backends.find(b=>b!=='template');
- $('#go').disabled=true;$('#status').textContent='Working… (LLM backends take 10–60 s for a batch)';
+ $('#go').disabled=true;$('#status').textContent='Working… (a batch with the judge can take a few minutes on a free Groq key)';
  try{const res=await fetch('api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await res.json();
   if(!res.ok)throw new Error(j.error||res.status);
   let d;for(;;){await new Promise(r=>setTimeout(r,2000));

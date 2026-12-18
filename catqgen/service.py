@@ -19,7 +19,8 @@ SECTIONS = ("QA", "DILR", "VARC")
 MAX_N = 5
 _lock = threading.Lock()
 # Parallel LLM calls per request. Kept low because free-tier Groq keys have tight per-minute limits.
-CONCURRENCY = max(1, int(os.environ.get("CATQGEN_LLM_CONCURRENCY", "3")))
+# The shared token budget in llm.py does the real pacing; this only caps open connections.
+CONCURRENCY = max(1, int(os.environ.get("CATQGEN_LLM_CONCURRENCY", "2")))
 
 
 @lru_cache(maxsize=1)
@@ -28,10 +29,10 @@ def validator():
     return Validator()
 
 
-@lru_cache(maxsize=4)
-def client(backend: str):
+@lru_cache(maxsize=8)
+def client(backend: str, role: str = "gen"):
     from .llm import make_client
-    return make_client(backend)
+    return make_client(backend, role)
 
 
 def live_backends() -> list[str]:
@@ -103,7 +104,7 @@ def _llm_items(backend: str, section: str, topic: str | None, difficulty: str, n
             return None
         jc = None
         if judge and q.options is not None:
-            jc = llm_judge(q, client(judge), validator().judge_samples)
+            jc = llm_judge(q, client(judge, "judge"), validator().judge_samples)
         return q, jc
 
     with ThreadPoolExecutor(max_workers=min(CONCURRENCY, n)) as ex:
@@ -114,7 +115,7 @@ def _report(q: Question, judge: str | None, judge_checks: list | None = None) ->
     v = validator()
     if judge and judge_checks is None:
         from .validation.llm_judge import llm_judge
-        judge_checks = llm_judge(q, client(judge), v.judge_samples)  # outside the lock: slow network calls
+        judge_checks = llm_judge(q, client(judge, "judge"), v.judge_samples)  # outside the lock: slow network calls
     with _lock:  # the validator's duplicate index is shared state
         rep = v.validate(q, register=False, judge_checks=judge_checks)
     return rep.to_dict()
@@ -143,7 +144,7 @@ def generate(req: dict) -> dict:
         if judge:  # template items: run the judge for all of them in parallel too
             from .validation.llm_judge import llm_judge
             with ThreadPoolExecutor(max_workers=CONCURRENCY) as ex:
-                jcs = list(ex.map(lambda q: llm_judge(q, client(judge), validator().judge_samples), [q for q, _ in pairs]))
+                jcs = list(ex.map(lambda q: llm_judge(q, client(judge, "judge"), validator().judge_samples), [q for q, _ in pairs]))
             pairs = [(q, jc) for (q, _), jc in zip(pairs, jcs)]
     else:
         pairs = _llm_items(backend, section, topic, difficulty, n, passage, errors, judge)

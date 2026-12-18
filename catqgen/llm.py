@@ -107,6 +107,79 @@ class OpenAIClient:
         return r.choices[0].message.content or ""
 
 
+class TokenBudget:
+    """Client-side tokens-per-minute throttle shared by every thread in the process.
+
+    Groq's free (on_demand) tier allows 8,000 tokens per minute for openai/gpt-oss-120b, and one
+    generation uses about 2-3k.  Each call reserves an estimate before it is sent, waits while the
+    last 60 s would go over the limit, and then records what the call really used.
+    """
+
+    def __init__(self, tpm: int, window: float = 60.0):
+        self.tpm, self.window = tpm, window
+        self.events: list[list[float]] = []  # [timestamp, tokens]
+        self.blocked_until = 0.0
+        self.cv = threading.Condition()
+
+    def _used(self, now: float) -> float:
+        self.events = [e for e in self.events if now - e[0] < self.window]
+        return sum(e[1] for e in self.events)
+
+    def acquire(self, est: int) -> list[float]:
+        import time
+        with self.cv:
+            while True:
+                now = time.time()
+                used = self._used(now)
+                if now >= self.blocked_until and (used + est <= self.tpm or not self.events):
+                    ev = [now, float(est)]
+                    self.events.append(ev)
+                    return ev
+                wait = self.blocked_until - now if now < self.blocked_until else (
+                    self.events[0][0] + self.window - now if self.events else 1.0)
+                self.cv.wait(timeout=max(0.2, min(wait, 30.0)))
+
+    def settle(self, ev: list[float], actual: int | None) -> None:
+        with self.cv:
+            if actual:
+                ev[1] = float(actual)
+            self.cv.notify_all()
+
+    def pause(self, seconds: float) -> None:
+        import time
+        with self.cv:
+            self.blocked_until = max(self.blocked_until, time.time() + seconds)
+
+
+def _retry_after(err) -> float:
+    """Seconds to wait from a 429: the retry-after header, else Groq's 'try again in 1m2.5s' text."""
+    import re
+    try:
+        h = err.response.headers.get("retry-after")
+        if h:
+            return float(h)
+    except Exception:
+        pass
+    m = re.search(r"try again in (?:(\d+)m)?([\d.]+)(ms|s)", str(err))
+    if m:
+        secs = float(m.group(2)) / (1000 if m.group(3) == "ms" else 1)
+        return secs + 60 * int(m.group(1) or 0)
+    return 10.0
+
+
+_groq_budget: TokenBudget | None = None
+_budget_lock = threading.Lock()
+
+
+def groq_budget() -> TokenBudget:
+    global _groq_budget
+    with _budget_lock:
+        if _groq_budget is None:
+            tpm = int(os.environ.get("CATQGEN_GROQ_TPM", "8000"))
+            _groq_budget = TokenBudget(int(tpm * 0.9))  # headroom for estimation error
+        return _groq_budget
+
+
 class GroqClient(OpenAIClient):
     """Groq via its OpenAI-compatible endpoint (fast open-weight models).
 
@@ -114,34 +187,73 @@ class GroqClient(OpenAIClient):
     AppSail environment variable).  Model defaults to openai/gpt-oss-120b (Groq retired
     llama-3.3-70b-versatile in Aug 2026); override with CATQGEN_GROQ_MODEL.  JSON mode is
     requested because every generator/judge prompt asks for one JSON object.
+
+    Rate limits: calls go through a shared tokens-per-minute budget (CATQGEN_GROQ_TPM, default
+    8000 = free tier), and a 429 waits for the time Groq asks for and retries (up to
+    CATQGEN_LLM_RETRIES, default 8).  `reasoning_effort` (low/medium/high) applies to gpt-oss
+    models; the blind-solve judge uses "low", which cuts its token use a lot.
     """
 
     BASE_URL = "https://api.groq.com/openai/v1"
+    OUTPUT_ESTIMATE = {"low": 700, "medium": 1500, "high": 3000, None: 1500}
 
-    def __init__(self, model: str | None = None, api_key: str | None = None):
+    def __init__(self, model: str | None = None, api_key: str | None = None, reasoning_effort: str | None = None):
         from openai import OpenAI
 
         key = api_key or os.environ.get("GROQ_API_KEY")
         if not key:
             raise RuntimeError("GROQ_API_KEY is not set")
-        # More retries than the SDK default: free-tier Groq keys hit 429 rate limits quickly, and the SDK backs off.
+        # Retries are handled below (rate limits need longer waits than the SDK's backoff).
         self.client = OpenAI(api_key=key, base_url=os.environ.get("GROQ_BASE_URL", self.BASE_URL),
-                             max_retries=int(os.environ.get("CATQGEN_LLM_RETRIES", "4")), timeout=90.0)
+                             max_retries=0, timeout=120.0)
         self.model = model or os.environ.get("CATQGEN_GROQ_MODEL", "openai/gpt-oss-120b")
+        self.reasoning_effort = reasoning_effort if "gpt-oss" in self.model else None
+        self.retries = int(os.environ.get("CATQGEN_LLM_RETRIES", "8"))
+        self.budget = groq_budget()
+
+    def _create(self, msgs, max_tokens: int, json_mode: bool):
+        kw = dict(model=self.model, max_tokens=max_tokens, temperature=0.4, messages=msgs)
+        if json_mode:
+            kw["response_format"] = {"type": "json_object"}
+        if self.reasoning_effort:
+            kw["reasoning_effort"] = self.reasoning_effort
+        return self.client.chat.completions.create(**kw)
+
+    def _call(self, msgs, max_tokens: int, json_mode: bool):
+        import time
+        from openai import APIConnectionError, APITimeoutError, InternalServerError, RateLimitError
+        est = sum(len(m["content"]) for m in msgs) // 3 + self.OUTPUT_ESTIMATE.get(self.reasoning_effort, 1500)
+        for attempt in range(self.retries + 1):
+            ev = self.budget.acquire(est)
+            try:
+                r = self._create(msgs, max_tokens, json_mode)
+            except RateLimitError as e:
+                wait = _retry_after(e) + 0.5
+                self.budget.pause(wait)
+                self.budget.settle(ev, None)
+                if attempt == self.retries:
+                    raise
+                time.sleep(wait)
+                continue
+            except (APIConnectionError, APITimeoutError, InternalServerError):
+                self.budget.settle(ev, None)
+                if attempt == self.retries:
+                    raise
+                time.sleep(min(2 ** attempt, 20))
+                continue
+            usage = getattr(r, "usage", None)
+            self.budget.settle(ev, getattr(usage, "total_tokens", None))
+            return r
+        raise RuntimeError("unreachable")
 
     def complete(self, system: str, prompt: str, max_tokens: int = 4000) -> str:
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
         try:
-            r = self.client.chat.completions.create(
-                model=self.model, max_tokens=max_tokens, temperature=0.4,
-                response_format={"type": "json_object"}, messages=msgs,
-            )
+            r = self._call(msgs, max_tokens, json_mode=True)
         except Exception as e:  # some models reject json mode; retry plain
             if "response_format" not in str(e) and "json" not in str(e).lower():
                 raise
-            r = self.client.chat.completions.create(
-                model=self.model, max_tokens=max_tokens, temperature=0.4, messages=msgs,
-            )
+            r = self._call(msgs, max_tokens, json_mode=False)
         return r.choices[0].message.content or ""
 
 
@@ -160,11 +272,14 @@ def default_backend() -> str:
     return "template"
 
 
-def make_client(backend: str) -> CachedClient:
+def make_client(backend: str, role: str = "gen") -> CachedClient:
+    """`role` is "gen" or "judge"; on Groq gpt-oss the judge runs at low reasoning effort to save tokens."""
     if backend == "claude":
         return CachedClient(AnthropicClient())
     if backend == "groq":
-        return CachedClient(GroqClient())
+        effort = os.environ.get("CATQGEN_GROQ_JUDGE_EFFORT", "low") if role == "judge" else \
+            os.environ.get("CATQGEN_GROQ_EFFORT") or None
+        return CachedClient(GroqClient(reasoning_effort=effort))
     if backend == "openai":
         return CachedClient(OpenAIClient())
     if backend == "replay":

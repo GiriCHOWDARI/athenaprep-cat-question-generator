@@ -2,6 +2,8 @@
 
 AthenaPrep screening assignment: AI Engineer, Retrieval & Evaluation. Author: Giri Chowdari. December 2026.
 
+**Live demo:** https://athenaprep.development.catalystappsail.in (Zoho Catalyst AppSail, Groq `openai/gpt-oss-120b`). **Code:** https://github.com/GiriCHOWDARI/athenaprep-cat-question-generator
+
 ## 1. Summary
 
 This project is a working Python prototype that generates CAT-style questions for all three sections (Quantitative Aptitude, DILR and VARC) at three difficulty levels. Each question comes with four options (or a type-in answer), the correct key, a step-by-step explanation and metadata. A validation pipeline checks every question before it can be published. It catches wrong answer keys, ambiguous questions and duplicate content, using retrieval against a verified knowledge base wherever an exact check is not possible.
@@ -53,10 +55,11 @@ A validator that passes everything looks perfect on clean data. The evaluation t
 | QA generator | `generators/quant.py` | 15 parametrised templates x 3 difficulty levels, each with an independent verifier |
 | DILR generator | `generators/dilr.py` | Seating and matching puzzles built backwards from a hidden solution; data-interpretation sets |
 | VARC generator | `generators/varc.py` | Para-jumbles and odd-sentence-out from a passage store; difficulty set through retrieval |
-| LLM generator | `generators/llm_generator.py`, `llm.py` | RAG prompt, JSON schema, response cache and replay, Claude / OpenAI clients |
+| LLM generator | `generators/llm_generator.py`, `llm.py` | RAG prompt, JSON schema, response cache and replay, Groq / Claude / OpenAI clients, token-per-minute budget |
 | Validator | `validation/` | Schema, answer key, ambiguity, explanation, grounding, duplicates, difficulty, optional LLM judge |
 | Evaluation | `evaluation/` | Fault injection, metrics, reports, reviewer queue |
 | CLI | `catqgen/cli.py` | `generate`, `validate`, `build-dataset`, `evaluate`, `demo` |
+| Web service | `app.py`, `catqgen/service.py` | Browser UI and JSON API, background jobs; deployed on Zoho Catalyst AppSail |
 
 ### 3.1 Structured output format
 
@@ -253,7 +256,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 python -m catqgen demo                    # 30-second end-to-end demonstration
-python -m pytest -q                       # 70 tests
+python -m pytest -q                       # 75 tests
 python -m catqgen evaluate                # rebuilds the dataset and every report in outputs/
 
 # template generation (no API key needed)
@@ -273,6 +276,52 @@ python app.py                             # web UI + JSON API on port 9000 (pip 
 **Deployment on Zoho Catalyst.** The same service runs on Catalyst AppSail (Python 3.12 managed runtime): `scripts/build_appsail.sh` builds the deployable folder, `deploy/catalyst/app-config.json` sets the start command (`python3 -u app.py`, port from `X_ZOHO_CATALYST_LISTEN_PORT`) and 512 MB memory, and the Groq key is set as an AppSail environment variable in the console, never in the repository.
 
 Demonstration output (`python -m catqgen demo`, also in `docs/demo_transcript.txt`): one hard item per section is generated and accepted. Then three faults are injected. A wrong key is rejected because the independent solver gives option A while the key says B. A DILR set with one clue removed is rejected because six arrangements now satisfy the clues and the answer differs across them. A paraphrase of a reference question is sent to review as a numeric-signature duplicate.
+
+## 13. Live deployment and how to use it
+
+The system is deployed as a web application on **Zoho Catalyst AppSail** at **https://athenaprep.development.catalystappsail.in**. The LLM backend is **Groq** running `openai/gpt-oss-120b`. Groq is a fast hosted inference service for open-weight models and offers an OpenAI-compatible API.
+
+### 13.1 Using the web app
+
+1. **Backend.** `template` builds questions from verified templates and is instant. `groq` writes new questions with the LLM, using retrieval-augmented generation: the prompt includes the closest verified concept notes and exemplar questions from the knowledge base.
+2. **Section, topic and difficulty.** Pick QA, DILR or VARC, a topic (or type a free-text topic for the LLM), and easy, medium or hard.
+3. **How many and seed.** Up to 5 questions per batch. The seed makes template output reproducible.
+4. **Also run LLM blind-solve judge.** The LLM solves each finished question 3 times without seeing the key, and its majority answer is compared with the key.
+5. **Generate and validate.** Each question appears as a card showing its verdict, the options with the key highlighted, the explanation and every validation check with its result.
+
+### 13.2 What the terms on screen mean
+
+| Term | Meaning |
+|---|---|
+| accept / review / reject | The verdict. Reject means at least one *error* check failed. Review means at least one *warning*, and the item goes to a human with the reasons. Accept means everything passed. |
+| severity | Each check is an *error* (reject), a *warning* (review) or *info* (recorded only). |
+| answer_key | The key re-derived by an independent route (solver, simulation, `sympy`, sandboxed `solution_code`, DILR re-solve, source text) must match the stored key. |
+| unique_correct_option, options_distinct | Exactly one option is correct, and no two options are the same. |
+| explanation_matches_key | The final answer stated in the explanation equals the key. |
+| explanation_arithmetic | Every `expression = value` in the explanation is recomputed exactly. |
+| concept_grounding | Retrieval confirms that the explanation uses a method from the verified concept notes. |
+| duplicate | The item is not a copy or paraphrase of a known item (fingerprint, hybrid cosine, number-masked clone, numeric signature). |
+| difficulty_label, target / predicted | A classifier predicts difficulty. A mismatch of two levels sends the item to review. |
+| dilr_solvable / unique_solution / determined | The puzzle has exactly one arrangement that fits the clues, and the asked answer is fixed. |
+| rc_evidence_verbatim | Quoted evidence appears word for word in the RC passage. |
+| llm_blind_solve, llm_ambiguity | Optional judge: the majority of 3 blind solves must equal the key. Disagreement, or an ambiguity flag from the judge, triggers review. |
+| E1-E5 rubric | Explanation quality: E1 agrees with the key, E2 is stepwise, E3 has correct arithmetic, E4 is concept-grounded, E5 teaches (traps, eliminations, why the other options are wrong). |
+
+### 13.3 Deployed architecture
+
+The browser posts a request to `POST /api/jobs`, which starts a **background job** inside the Flask app and returns a job id at once. The page then polls `GET /api/jobs/<id>` every 2 seconds until the result is ready. This is needed because Catalyst's gateway ends any single HTTP request that runs longer than about 40-60 seconds (HTTP 408), and a batch of 5 LLM questions with the judge can take longer.
+
+Inside the job, question generation and judge solves run in parallel, 2 at a time. All Groq calls share a **tokens-per-minute budget**: the free Groq tier allows 8,000 tokens per minute, and one generated question uses about 2,000-3,000 tokens. Each call reserves an estimate before it is sent, waits while the last minute would exceed the limit, and then records the actual usage. If Groq still answers 429 (rate limited), the client waits as long as Groq asks and retries. The judge runs at low reasoning effort to save tokens. On the free tier a batch of 5 questions with the judge takes about 3-5 minutes. With a paid key, `CATQGEN_GROQ_TPM` raises the budget.
+
+The validator, knowledge base, retrieval index and difficulty classifier load once at start-up (about 3 seconds) and are shared by all requests. The Groq API key is set only as an AppSail environment variable in the Catalyst console and never appears in the repository.
+
+| Environment variable | Purpose |
+|---|---|
+| `GROQ_API_KEY` | Groq credentials (console only) |
+| `CATQGEN_GROQ_MODEL` | Groq model, `openai/gpt-oss-120b` |
+| `CATQGEN_BACKEND` | default backend, `groq` |
+| `CATQGEN_GROQ_TPM` | tokens-per-minute budget (default 8000) |
+| `CATQGEN_LLM_CONCURRENCY` | parallel LLM calls per batch (default 2) |
 
 ## Appendix: sample generated questions
 
